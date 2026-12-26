@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz - Maritime Cyber Security Awareness</title>
+  <!-- Shared stylesheet across all pages -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Top navigation and branding -->
+    <header>
+      <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="UMT Logo">
+        <span>UNIVERSITY UMT</span>
+      </a>
+      <!-- Highlight quiz.html as the active page -->
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="threats.html">Threats</a>
+        <a href="attack.html">Attack</a>
+        <a href="tips.html">Tips</a>
+        <a href="tech.html">Tech</a>
+        <a href="quiz.html" class="active">Quiz</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Page header banner -->
+      <section class="page-banner">
+        <div class="banner-text">
+          <h1>Cyber Awareness Quiz</h1>
+          <p>Test your knowledge!</p>
+        </div>
+        <img class="banner-img" src="img/Quiz.jpeg" alt="Quiz">
+      </section>
+
+      <!-- Interactive multiple-choice quiz container -->
+      <section class="quiz-area">
+        <div class="quiz-card" id="quiz-box">
+          <!-- Initial question 1 markup (updated dynamically by JS) -->
+          <h2 id="question-text">1. What is phishing?</h2>
+          <label class="quiz-option"><input type="radio" name="opt" value="0"> <span id="opt0">A. A type of cargo vessel</span></label>
+          <label class="quiz-option"><input type="radio" name="opt" value="1"> <span id="opt1">B. A deceptive message used to steal credentials or data</span></label>
+          <label class="quiz-option"><input type="radio" name="opt" value="2"> <span id="opt2">C. A satellite navigation receiver</span></label>
+          <label class="quiz-option"><input type="radio" name="opt" value="3"> <span id="opt3">D. A firewall appliance</span></label>
+        </div>
+
+        <button class="btn-steel" id="next-btn" onclick="nextQuestion()">Next Question &gt;</button>
+        <p class="quiz-progress" id="progress-text">Question 1 of 5</p>
+      </section>
+    </main>
+
+    <!-- Shared site footer -->
+    <footer>
+      @ 2026 Maritime Cybersecurity Awareness | Follow us
+    </footer>
+  </div>
+
+  <!-- Client-side quiz state and scoring logic -->
+  <script>
+    // Question bank covering maritime cyber threats, systems, and prevention
+    const questions = [
+      {
+        q: "1. What is phishing?",
+        options: [
+          "A. A type of cargo vessel",
+          "B. A deceptive message used to steal credentials or data",
+          "C. A satellite navigation receiver",
+          "D. A firewall appliance"
+        ],
+        answer: 1
+      },
+      {
+        q: "2. What does GPS spoofing do?",
+        options: [
+          "A. Cleans marine engines",
+          "B. Broadcasts false location signals to mislead navigation",
+          "C. Installs OS patches automatically",
+          "D. Encrypts crew passwords"
+        ],
+        answer: 1
+      },
+      {
+        q: "3. What is ransomware?",
+        options: [
+          "A. A paper nautical chart",
+          "B. A VHF maritime radio",
+          "C. Malware that locks files or systems and demands payment",
+          "D. A physical port access badge"
+        ],
+        answer: 2
+      },
+      {
+        q: "4. What does ECDIS stand for?",
+        options: [
+          "A. Electronic Chart Display and Information System",
+          "B. Emergency Cyber Defense Internet System",
+          "C. External Cargo Data Information Ship",
+          "D. Electronic Control Digital Ship"
+        ],
+        answer: 0
+      },
+      {
+        q: "5. Which habit is a strong cybersecurity prevention tip?",
+        options: [
+          "A. Sharing bridge logins with everyone",
+          "B. Opening every unexpected link or attachment",
+          "C. Keeping software updated and using strong passwords",
+          "D. Bypassing security policies for speed"
+        ],
+        answer: 2
+      }
+    ];
+
+    let current = 0; // Index of the active question
+    let score = 0;   // Total correct answers
+
+    // Renders the current question, resets radio buttons, and updates progress
+    function loadQuestion() {
+      const item = questions[current];
+      document.getElementById("question-text").innerText = item.q;
+      document.getElementById("opt0").innerText = item.options[0];
+      document.getElementById("opt1").innerText = item.options[1];
+      document.getElementById("opt2").innerText = item.options[2];
+      document.getElementById("opt3").innerText = item.options[3];
+      document.getElementById("progress-text").innerText = "Question " + (current + 1) + " of " + questions.length;
+
+      const radios = document.getElementsByName("opt");
+      for (let i = 0; i < radios.length; i++) {
+        radios[i].checked = false;
+      }
+    }
+
+    // Validates selection, updates score, and advances or shows final results
+    function nextQuestion() {
+      const radios = document.getElementsByName("opt");
+      let selected = -1;
+      for (let i = 0; i < radios.length; i++) {
+        if (radios[i].checked) {
+          selected = parseInt(radios[i].value);
+        }
+      }
+
+      if (selected === -1) {
+        alert("Please select an answer first!");
+        return;
+      }
+
+      if (selected === questions[current].answer) {
+        score++;
+      }
+
+      current++;
+
+      if (current < questions.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("quiz-box").innerHTML =
+          "<h2 style='text-align:center;'>Quiz Completed!</h2>" +
+          "<p style='text-align:center; font-size:18px;'>Your Score: <strong>" + score + " / " + questions.length + "</strong></p>";
+        document.getElementById("next-btn").style.display = "none";
+        document.getElementById("progress-text").innerHTML = "<a href='quiz.html'>Restart Quiz</a>";
+      }
+    }
+  </script>
+</body>
+</html>
